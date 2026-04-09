@@ -2,32 +2,32 @@ import { useState } from 'react'
 
 const FAQS = [
   {
-    q: 'Onde acontece o evento?',
-    a: '100% online, ao vivo pelo Zoom. Você participa de onde estiver. Câmera é opcional, chat fica aberto o tempo todo para perguntas.',
+    q: 'Preciso saber programar para usar o Claude?',
+    a: 'Não. Zero. O guia foi feito especificamente para quem não é técnico. Se você sabe usar WhatsApp, sabe usar o Claude.',
   },
   {
-    q: 'Não tenho experiência técnica. Vou conseguir acompanhar?',
-    a: 'Sim. A imersão foi desenhada para quem não programa. Se você sabe instalar um aplicativo e seguir instruções na tela, você consegue. Eu faço junto com você, passo a passo.',
+    q: 'O Claude é pago?',
+    a: 'O Claude tem uma versão gratuita que já dá conta de muita coisa. Se quiser a versão completa (Pro), custa US$20/mês. No ebook explicamos como extrair o máximo de cada plano.',
   },
   {
-    q: 'Serve para qualquer tipo de empresa ou só para tech?',
-    a: 'Qualquer tipo. O método funciona para escritórios de advocacia, consultorias, e-commerces, agências, freelancers e profissionais liberais de todos os nichos. Se você tem tarefas repetitivas na operação, funciona.',
+    q: 'Isso funciona para a minha profissão?',
+    a: 'Se você é profissional liberal que escreve e-mails, monta documentos, faz planejamentos ou cria conteúdo, sim. O ebook tem seções específicas para advogados, médicos, nutricionistas, contadores e profissionais de marketing — e os frameworks se adaptam a qualquer profissão.',
   },
   {
-    q: 'A imersão ficará gravada?',
-    a: 'Não. Mas você pode comprar a gravação depois e rever quantas vezes quiser.',
+    q: 'Qual a diferença entre o Claude e o ChatGPT?',
+    a: 'O Claude é reconhecido por gerar textos mais naturais, raciocinar melhor em tarefas complexas e seguir instruções com mais precisão. No guia, explicamos as diferenças e por que o Claude é superior para trabalho profissional.',
   },
   {
-    q: 'Preciso assinar o Claude para participar?',
-    a: 'O Claude tem uma versão gratuita que funciona. Para usar Claude Code, existe um custo de uso baseado em consumo. No início da imersão, eu explico exatamente o que você precisa e como configurar com o menor custo possível.',
+    q: 'Já tentei usar IA e não funcionou. Por que seria diferente?',
+    a: 'Provavelmente você tentou sem uma metodologia de prompts. É como usar o Google digitando uma palavra só — funciona, mas mal. O framework C.L.A.R.O. do guia muda completamente os resultados que você obtém.',
   },
   {
-    q: 'Quanto tempo até eu ver resultado?',
-    a: 'Dentro da própria imersão. A proposta é que você saia com direção clara e tarefas funcionando. Se você acompanhar ao vivo e replicar, sai no mesmo dia com automações rodando.',
+    q: 'Recebo o material na hora?',
+    a: 'Sim. Após o pagamento, o acesso é imediato. Em 10 minutos você já pode estar aplicando o primeiro template e vendo um resultado real.',
   },
   {
     q: 'Tem garantia?',
-    a: '7 dias de garantia incondicional. Devolvemos 100% do valor, sem perguntas e sem burocracia.',
+    a: '7 dias de garantia incondicional. Compre, leia o guia, aplique os templates. Se não sentir que o material se pagou em tempo economizado, basta pedir reembolso. Devolvemos 100% do valor, sem perguntas e sem burocracia.',
   },
 ]
 
@@ -37,10 +37,10 @@ export default function Faq() {
   return (
     <section
       id="faq"
-      className="max-w-4xl mx-auto px-4 sm:px-8 py-16 md:py-24 relative scroll-mt-24"
+      className="max-w-4xl mx-auto px-4 sm:px-8 py-12 md:py-20 relative scroll-mt-24"
     >
       <div className="text-center mb-10 md:mb-14">
-        <p className="font-label text-xs uppercase tracking-[0.4em] text-primary opacity-80 mb-3">
+        <p className="font-label text-xs uppercase tracking-widest text-primary opacity-70 mb-3">
           FAQ
         </p>
         <h2 className="font-headline text-4xl md:text-6xl font-bold leading-none">
@@ -84,7 +84,7 @@ export default function Faq() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 md:px-7 pb-6 font-body text-sm md:text-base text-secondary leading-relaxed">
+                  <p className="px-5 md:px-7 pb-6 font-label text-sm text-secondary leading-relaxed">
                     {item.a}
                   </p>
                 </div>
