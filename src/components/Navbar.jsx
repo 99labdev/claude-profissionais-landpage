@@ -2,10 +2,11 @@ import { useState } from 'react'
 import PixelChar from './PixelChar.jsx'
 
 const LINKS = [
-  { href: '#benefits', label: 'O que você leva' },
-  { href: '#author', label: 'Quem escreveu' },
-  { href: '#checkout', label: 'Garanta seu ebook' },
-  { href: '#faq', label: 'Perguntas frequentes' },
+  { href: '#format', label: 'O formato' },
+  { href: '#benefits', label: 'Método' },
+  { href: '#author', label: 'Quem lidera' },
+  { href: '#checkout', label: 'Garantir vaga' },
+  { href: '#faq', label: 'FAQ' },
 ]
 
 export default function Navbar() {
@@ -20,11 +21,11 @@ export default function Navbar() {
         >
           <div className="flex items-center gap-2 font-headline">
             <PixelChar className="scale-[0.8] origin-left mr-2" />
-            <span>Claude para Profissionais</span>
+            <span>Imersão Claude</span>
           </div>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-8">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a

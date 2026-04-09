@@ -1,43 +1,39 @@
-const ITEMS = [
+const STEPS = [
   {
-    icon: 'bolt',
-    title: 'Configure o Claude em 3 minutos',
-    desc: 'Saia usando hoje, mesmo que nunca tenha ouvido falar dessa IA antes. Passo a passo direto, sem rodeios.',
+    num: '01',
+    icon: 'search',
+    title: 'Diagnosticar',
+    desc: 'Onde seu tempo vai embora? Quais tarefas se repetem todo dia? Antes de configurar qualquer coisa, vamos mapear sua operação e identificar 3 pontos principais onde a IA vai atuar com impacto imediato.',
+    outcome: 'mapa de diagnóstico da sua operação.',
+    bg: 'bg-primary/10 border-primary/20',
+    accent: 'text-primary',
   },
   {
-    icon: 'psychology',
-    title: 'Framework C.L.A.R.O.',
-    desc: 'O método simples para montar prompts profissionais que geram o resultado certo na primeira tentativa.',
+    num: '02',
+    icon: 'build',
+    title: 'Montar',
+    desc: 'Aqui a gente coloca a mão na massa. Irei configurar ao vivo a estrutura de Claude Code, Skills e automações. Você replica no seu ambiente enquanto acompanha.',
+    outcome: 'Claude Code configurado + Skills personalizados.',
+    bg: 'bg-primary/20 border-primary/30',
+    accent: 'text-primary',
   },
   {
-    icon: 'mail',
-    title: 'Templates de comunicação',
-    desc: 'E-mails, respostas a clientes, follow-ups e propostas. Copie, cole, personalize e envie em 30 segundos.',
+    num: '03',
+    icon: 'hub',
+    title: 'Orquestrar',
+    desc: 'Skills soltos não resolvem. Nessa etapa, conectamos tudo: um fluxo completo onde as peças conversam entre si (entrada de dados, processamento, saída formatada). Nada de remendos, nem gambiarras.',
+    outcome: 'Fluxos automatizados completos em produção.',
+    bg: 'bg-primary/30 border-primary/40',
+    accent: 'text-on-primary-container',
   },
   {
-    icon: 'description',
-    title: 'Relatórios, pareceres e documentos',
-    desc: 'Faça o Claude gerar documentos profissionais que parecem que você escreveu com calma — feitos em 2 minutos.',
-  },
-  {
-    icon: 'event_note',
-    title: 'Planejamento e estratégia',
-    desc: 'Use o Claude para pensar junto com você, montar planos de ação e organizar suas ideias.',
-  },
-  {
-    icon: 'work',
-    title: 'Seções específicas por profissão',
-    desc: 'Advogados, médicos, nutricionistas, contadores e marketeiros. Prompts feitos para o SEU dia a dia.',
-  },
-  {
-    icon: 'schedule',
-    title: 'Método "15 minutos de manhã"',
-    desc: 'A rotina simples para delegar as tarefas repetitivas ao Claude logo cedo e liberar o resto do dia.',
-  },
-  {
-    icon: 'library_books',
-    title: 'Bônus: 50 prompts prontos',
-    desc: 'Uma biblioteca de prompts testados, organizados por categoria. Nunca mais olhe para a tela sem saber o que digitar.',
+    num: '04',
+    icon: 'trending_up',
+    title: 'Multiplicar',
+    desc: 'Agora que funciona, como escalar? Você aprende a replicar o método para resolver outros gargalos, treinar sua equipe e transformar o que construímos em serviço para seus clientes.',
+    outcome: 'Um método replicável para qualquer novo projeto.',
+    bg: 'bg-primary/40 border-primary/50',
+    accent: 'text-on-primary-container',
   },
 ]
 
@@ -45,40 +41,75 @@ export default function Benefits() {
   return (
     <section
       id="benefits"
-      className="max-w-6xl mx-auto px-4 sm:px-8 py-12 md:py-20 relative scroll-mt-24"
+      className="max-w-7xl mx-auto px-4 sm:px-8 py-16 md:py-24 relative scroll-mt-24"
     >
-      <div className="text-center mb-10 md:mb-14">
-        <p className="font-label text-xs uppercase tracking-widest text-primary opacity-70 mb-3">
-          O que você leva
-        </p>
+      <div className="text-center mb-12 md:mb-16">
+        <span className="inline-block bg-primary text-white font-label text-[10px] md:text-xs uppercase tracking-[0.3em] px-4 py-2 rounded-full border-2 border-on-primary-container mb-6">
+          Método 99LabDev
+        </span>
         <h2 className="font-headline text-4xl md:text-6xl font-bold leading-none">
-          <span className="text-on-surface">Tudo que você precisa </span>
-          <span className="text-primary italic">dentro do ebook</span>
+          <span className="text-on-surface">Tudo que você vai aprender </span>
+          <span className="text-primary italic">em 4 horas</span>
         </h2>
-        <p className="mt-6 font-body text-sm md:text-base text-secondary max-w-2xl mx-auto leading-relaxed">
-          Um guia prático de 35-50 páginas, denso em conteúdo útil — sem jargão técnico, sem
-          enrolação. Abra, copie o template, cole no Claude e veja funcionando.
+        <p className="mt-6 font-body text-base md:text-lg text-secondary max-w-2xl mx-auto leading-relaxed">
+          Cada etapa é construída em cima da anterior. Você participa, sai com direção, pronto
+          para aplicar no seu negócio e obter resultados práticos.
         </p>
       </div>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-        {ITEMS.map((item) => (
+      {/* Pipeline diagram */}
+      <ol className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {STEPS.map((step, idx) => (
           <li
-            key={item.title}
-            className="bg-surface-container/60 backdrop-blur-sm border border-outline-variant/20 rounded-2xl p-5 md:p-6 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300"
+            key={step.num}
+            className={`relative rounded-2xl border ${step.bg} p-6 flex flex-col backdrop-blur-sm`}
           >
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-              <span className="material-symbols-outlined text-xl">{item.icon}</span>
+            {idx < STEPS.length - 1 && (
+              <span className="hidden lg:flex absolute top-1/2 -right-4 -translate-y-1/2 w-8 h-8 items-center justify-center bg-background rounded-full border border-outline-variant/30 z-10">
+                <span className="material-symbols-outlined text-primary text-lg">
+                  arrow_forward
+                </span>
+              </span>
+            )}
+
+            <div className="flex items-center justify-between mb-4">
+              <span className={`font-headline text-4xl font-bold ${step.accent}`}>{step.num}</span>
+              <span className={`material-symbols-outlined text-3xl ${step.accent}`}>
+                {step.icon}
+              </span>
             </div>
-            <h3 className="font-label text-sm md:text-base font-bold uppercase tracking-wide text-on-surface mb-2">
-              {item.title}
+
+            <h3 className="font-headline text-2xl font-bold text-on-surface mb-3">
+              {step.title}
             </h3>
-            <p className="font-body text-xs md:text-sm text-secondary leading-relaxed">
-              {item.desc}
+            <p className="font-body text-sm text-secondary leading-relaxed mb-5 flex-1">
+              {step.desc}
             </p>
+            <div className="pt-4 border-t border-outline-variant/30">
+              <p className="font-label text-[10px] uppercase tracking-widest text-primary mb-1">
+                Você sai com
+              </p>
+              <p className="font-body text-sm font-bold text-on-surface leading-snug">
+                {step.outcome}
+              </p>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
+
+      <p className="text-center mt-10 font-body text-xs md:text-sm text-secondary italic">
+        O mesmo framework que usamos nos projetos da 99LabDev.
+      </p>
+
+      <div className="mt-10 flex justify-center">
+        <a
+          href="#checkout"
+          className="inline-flex items-center gap-3 bg-primary hover:bg-on-primary-container text-white px-8 py-5 rounded-xl font-label text-base md:text-lg transition-all shadow-xl hover:scale-[1.02]"
+        >
+          Quero sair da imersão com tudo isso rodando
+          <span className="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
     </section>
   )
 }

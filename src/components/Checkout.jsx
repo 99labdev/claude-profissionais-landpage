@@ -1,131 +1,154 @@
+import { useEffect, useState } from 'react'
+
 const KIWIFY_URL = 'https://kiwify.com.br/'
+// 2 de maio de 2026, 14h (horário de Brasília, UTC-3)
+const TARGET = new Date('2026-05-02T14:00:00-03:00').getTime()
+
+const INCLUDED = [
+  '4 horas de imersão ao vivo (2 de maio, 14h)',
+  'Implementação ao vivo nos 4 pilares do método',
+  'Metodologia de diagnóstico de operação 99LabDev',
+  'Acesso às estruturas e templates que usamos internamente',
+  'Garantia incondicional de 7 dias',
+]
+
+function useCountdown(target) {
+  const [diff, setDiff] = useState(() => Math.max(0, target - Date.now()))
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setDiff(Math.max(0, target - Date.now()))
+    }, 1000)
+    return () => clearInterval(id)
+  }, [target])
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24)
+  const minutes = Math.floor((diff / (1000 * 60)) % 60)
+  const seconds = Math.floor((diff / 1000) % 60)
+  return { days, hours, minutes, seconds }
+}
+
+function TimeUnit({ value, label }) {
+  return (
+    <div className="flex flex-col items-center bg-surface-container-high/10 border border-primary-container/30 rounded-xl px-3 py-2 md:px-4 md:py-3 min-w-[56px] md:min-w-[70px]">
+      <span className="font-headline text-2xl md:text-3xl font-bold text-primary-container leading-none">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="font-label text-[9px] md:text-[10px] uppercase tracking-widest text-inverse-on-surface/60 mt-1">
+        {label}
+      </span>
+    </div>
+  )
+}
 
 export default function Checkout() {
+  const { days, hours, minutes, seconds } = useCountdown(TARGET)
+
   return (
     <section
       id="checkout"
-      className="max-w-7xl mx-auto px-4 sm:px-8 py-8 md:py-12 relative scroll-mt-24"
+      className="max-w-7xl mx-auto px-4 sm:px-8 py-12 md:py-20 relative scroll-mt-24"
     >
-      <div className="bg-inverse-surface text-surface-container-lowest p-6 sm:p-8 md:p-12 rounded-xl shadow-2xl relative overflow-hidden group">
-        <div className="absolute top-0 left-0 w-full h-1 bg-primary/30"></div>
-        <div className="flex items-center gap-2 mb-8">
+      <div className="bg-inverse-surface text-inverse-on-surface p-6 sm:p-10 md:p-14 rounded-2xl shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="flex items-center gap-2 mb-10 relative z-10">
           <div className="w-3 h-3 rounded-full bg-error"></div>
           <div className="w-3 h-3 rounded-full bg-primary"></div>
           <div className="w-3 h-3 rounded-full bg-tertiary"></div>
-          <span className="ml-4 font-label text-xs opacity-50 uppercase tracking-tighter">
-            Claude para Profissionais · Ebook
+          <span className="ml-4 font-label text-[10px] opacity-50 uppercase tracking-widest">
+            Imersão Claude · 99LabDev
           </span>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-          {/* Content Column */}
-          <div className="space-y-4">
-            <p className="font-label text-lg md:text-xl text-primary font-bold tracking-tight">
-              Pare de fazer manualmente o que a IA faz em 30 segundos
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 relative z-10">
+          {/* Left column */}
+          <div className="space-y-6">
+            <p className="font-label text-xs uppercase tracking-[0.4em] text-primary-container">
+              Sua operação com IA
             </p>
-            <div className="font-label text-sm leading-relaxed opacity-80 space-y-4">
+            <h2 className="font-headline text-3xl md:text-5xl font-bold leading-tight">
+              O custo de não automatizar é{' '}
+              <span className="italic text-primary-container">invisível e caro.</span>
+            </h2>
+            <div className="font-body text-base md:text-lg leading-relaxed text-surface-container-high/80 space-y-4">
               <p>
-                <span className="text-primary-container font-bold">user@claude:~$</span> Se você é
-                médico, advogado, nutricionista, contador ou profissional de marketing, provavelmente
-                gasta horas todos os dias respondendo e-mails, montando relatórios e escrevendo
-                documentos que uma IA bem instruída faz em segundos.
+                Cada semana que sua operação roda no manual, você está pagando caro — em horas que
+                não voltam.
               </p>
               <p>
-                Você já tentou o ChatGPT. Digitou algo, veio uma resposta genérica. Desistiu e voltou
-                a fazer manualmente. <span className="text-primary-container font-bold">O problema não é a IA — é a IA que você usou.</span>
+                O valor dessa imersão é um investimento irrisório perto da entrega final, que
+                você levaria semanas tentando resolver sozinho.
               </p>
-              <div className="space-y-2">
-                <p className="text-primary font-bold uppercase tracking-wider">[O que esse ebook resolve]</p>
-                <p>
-                  <span className="text-primary-container font-bold">01 Configurar</span> — Claude funcionando em 3 minutos, mesmo que você nunca tenha usado.<br />
-                  <span className="text-primary-container font-bold">02 Instruir</span> — o framework C.L.A.R.O. para pedir e receber exatamente o que precisa.<br />
-                  <span className="text-primary-container font-bold">03 Aplicar</span> — templates prontos para e-mails, documentos e planejamentos.<br />
-                  <span className="text-primary-container font-bold">04 Automatizar</span> — o método de 15 minutos para delegar as tarefas repetitivas logo cedo.
-                </p>
-              </div>
-              <div className="space-y-2">
-                <p className="text-primary font-bold uppercase tracking-wider">[Para quem é esse ebook]</p>
-                <p>
-                  Profissionais liberais que escrevem e-mails, montam documentos, fazem
-                  planejamentos ou criam conteúdo. Não é necessário saber programar, nem ter
-                  experiência prévia com IA. Se você sabe usar WhatsApp, sabe usar o Claude.
-                </p>
-              </div>
-              <div className="space-y-2">
-                <p className="text-primary font-bold uppercase tracking-wider">[Primeiro resultado em 10 minutos]</p>
-                <p>
-                  Abra o guia, copie o primeiro template, cole no Claude. Você vai ter um e-mail
-                  profissional, um relatório ou um planejamento pronto antes mesmo de terminar o
-                  café.
-                </p>
+            </div>
+            <p className="font-headline text-xl md:text-2xl text-primary-container italic leading-snug pt-4 border-l-2 border-primary/40 pl-5">
+              Se cada hora do seu trabalho valesse R$ 100 e você conseguisse economizar 5 horas por
+              semana, seria R$ 2.000 por mês economizados em tempo recuperado.
+            </p>
+          </div>
+
+          {/* Right column — Offer box */}
+          <div className="bg-surface-container-high/5 border border-primary-container/30 rounded-2xl p-6 md:p-8 backdrop-blur-sm space-y-6">
+            <div className="text-center">
+              <p className="font-label text-[10px] uppercase tracking-widest text-primary-container mb-3">
+                A imersão começa em
+              </p>
+              <div className="flex items-center justify-center gap-2 md:gap-3">
+                <TimeUnit value={days} label="dias" />
+                <TimeUnit value={hours} label="horas" />
+                <TimeUnit value={minutes} label="min" />
+                <TimeUnit value={seconds} label="seg" />
               </div>
             </div>
-          </div>
-          {/* Purchase Column */}
-          <div className="flex flex-col justify-center lg:border-l lg:border-surface-variant/10 lg:pl-12 space-y-8 pt-8 lg:pt-0 border-t lg:border-t-0 border-surface-variant/10">
-            <div className="space-y-2">
-              <span className="font-label text-xs uppercase opacity-50 block">Investimento</span>
+
+            <div className="border-t border-primary-container/20 pt-6">
+              <p className="font-label text-[10px] uppercase tracking-widest opacity-60 mb-2">
+                Investimento · Lote promocional
+              </p>
               <div className="flex items-baseline gap-3">
-                <span className="font-label text-xl opacity-40 line-through">R$ 197</span>
-                <span className="font-headline text-5xl md:text-6xl font-bold text-primary">R$ 47</span>
+                <span className="font-label text-xl opacity-40 line-through">R$ 497</span>
+                <span className="font-headline text-5xl md:text-6xl font-bold text-primary-container">
+                  R$ 47
+                </span>
               </div>
-              <span className="font-label text-[10px] uppercase tracking-widest opacity-50 block">
-                Pagamento único · Pix · Cartão em até 5x
+              <span className="font-label text-[10px] uppercase tracking-widest opacity-50 block mt-2">
+                Pagamento único · Cartão ou Pix
               </span>
             </div>
-            <div className="space-y-4">
-              <p className="text-primary font-bold uppercase tracking-wider text-xs">
-                O que está incluído:
+
+            <div className="border-t border-primary-container/20 pt-6">
+              <p className="font-label text-xs uppercase tracking-widest text-primary-container mb-4 font-bold">
+                O que está incluso
               </p>
-              <ul className="font-label text-sm space-y-3 uppercase tracking-wide">
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Ebook completo em PDF (35-50 páginas)
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Framework C.L.A.R.O. para prompts
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Templates prontos por profissão
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Bônus: Banco de 50 prompts profissionais
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Bônus: Guia de atualizações e novos prompts
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Acesso imediato após a compra
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg">check_circle</span>
-                  Garantia incondicional de 7 dias
-                </li>
+              <ul className="font-body text-sm space-y-3">
+                {INCLUDED.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="material-symbols-outlined text-primary-container text-xl flex-shrink-0">
+                      check_circle
+                    </span>
+                    <span className="text-surface-container-high/90">{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="pt-6">
+
+            <div className="pt-2 space-y-3">
               <a
                 href={KIWIFY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-primary hover:bg-on-primary-container text-white w-full py-5 md:py-6 rounded-xl font-label text-lg md:text-xl transition-all shadow-xl hover:-translate-y-1 flex justify-center items-center gap-3"
+                className="bg-primary hover:bg-primary-container text-white w-full py-5 md:py-6 rounded-xl font-label text-base md:text-xl transition-all shadow-2xl hover:-translate-y-1 flex justify-center items-center gap-3 uppercase tracking-wider"
               >
-                Quero meu ebook agora <span className="material-symbols-outlined">arrow_forward</span>
+                Entrar na turma de 2 de maio
+                <span className="material-symbols-outlined">arrow_forward</span>
               </a>
-              <p className="mt-4 text-center font-label text-[10px] uppercase tracking-widest opacity-40">
-                Pagamento 100% seguro · Processado pela Kiwify
+              <p className="text-center font-label text-[10px] uppercase tracking-widest opacity-50">
+                Apenas 100 vagas · Pagamento 100% seguro pela Kiwify
               </p>
             </div>
           </div>
-        </div>
-        <div className="mt-12 pt-4 border-t border-surface-variant/10">
-          <p className="font-label text-xs text-outline-variant italic text-right">
-            Toda semana sem usar IA no seu trabalho é tempo que você não recupera.
-          </p>
         </div>
       </div>
     </section>

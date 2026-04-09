@@ -1,9 +1,14 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import Problem from './components/Problem.jsx'
+import Format from './components/Format.jsx'
 import Benefits from './components/Benefits.jsx'
+import Results from './components/Results.jsx'
+import Audience from './components/Audience.jsx'
 import Author from './components/Author.jsx'
 import Checkout from './components/Checkout.jsx'
 import Faq from './components/Faq.jsx'
+import FinalCta from './components/FinalCta.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -12,10 +17,15 @@ export default function App() {
       <Navbar />
       <main className="relative pt-24">
         <Hero />
+        <Problem />
+        <Format />
         <Benefits />
+        <Results />
+        <Audience />
         <Author />
         <Checkout />
         <Faq />
+        <FinalCta />
       </main>
       <Footer />
     </div>
